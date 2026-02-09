@@ -1,0 +1,35 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h2>Gemini Agent</h2>
+  </div>
+
+  <div class="chat-window">
+  @for (msg of messages; track $index) {
+    <div [ngClass]="msg.sender === 'user' ? 'user-msg' : 'ai-msg'">
+      <div class="bubble">
+        {{ msg.text }}
+      </div>
+    </div>
+  }
+
+  @if (isLoading) {
+    <div class="ai-msg">
+      <div class="bubble typing">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  }
+</div>
+
+  <div class="input-area">
+    <input 
+      [(ngModel)]="userInput" 
+      (keyup.enter)="send()" 
+      placeholder="Type a message..."
+      [disabled]="isLoading"
+    />
+    <button (click)="send()" [disabled]="isLoading">Send</button>
+  </div>
+</div>
